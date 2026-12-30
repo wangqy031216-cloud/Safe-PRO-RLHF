@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+report_src/*.aux
+report_src/*.log
+report_src/*.out
+report_src/*.synctex.gz
+report_src/report.pdf

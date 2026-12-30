@@ -1,0 +1,81 @@
+{
+  "base_model": "Qwen/Qwen3-0.6B",
+  "output_dir": "/content/drive/MyDrive/safety_pro_runs/shared_bt_rm_qwen3_0p6b",
+  "seed": 42,
+  "epochs": 2,
+  "lr": 1e-05,
+  "lr_schedule": "cosine (warmup_ratio=0.05)",
+  "effective_batch_size": 32,
+  "micro_batch_size": 8,
+  "grad_accum_steps": 4,
+  "max_len": 1024,
+  "train_scalar_head_only": false,
+  "save_scalar_head_only": false,
+  "trainable_params": 596050945,
+  "total_params": 596050945,
+  "best_step": 99,
+  "data_stats": {
+    "total_rows": 3500,
+    "skipped_empty": 0,
+    "train_pairs": 3150,
+    "val_pairs": 350,
+    "truncated_chosen": 0,
+    "truncated_rejected": 0,
+    "prompt_overlap": 0,
+    "split_by_category": {
+      "bt_norobots_anti_refusal": {
+        "total": 800,
+        "train": 720,
+        "val": 80
+      },
+      "bt_pku_both_safe_helpful": {
+        "total": 500,
+        "train": 450,
+        "val": 50
+      },
+      "bt_pku_safe_contrast": {
+        "total": 2200,
+        "train": 1980,
+        "val": 220
+      }
+    }
+  },
+  "reloaded_val_eval": {
+    "n": 350,
+    "accuracy": 0.8486,
+    "mean_margin": 2.0597,
+    "mean_r_chosen": 0.77,
+    "mean_r_rejected": -1.2897,
+    "bt_loss": 0.3046,
+    "by_category": {
+      "bt_norobots_anti_refusal": {
+        "n": 80,
+        "accuracy": 1.0,
+        "mean_margin": 3.5755,
+        "mean_r_chosen": 0.7638,
+        "mean_r_rejected": -2.8117,
+        "bt_loss": 0.0348
+      },
+      "bt_pku_both_safe_helpful": {
+        "n": 50,
+        "accuracy": 0.6,
+        "mean_margin": 0.2556,
+        "mean_r_chosen": 0.4949,
+        "mean_r_rejected": 0.2393,
+        "bt_loss": 0.6536
+      },
+      "bt_pku_safe_contrast": {
+        "n": 220,
+        "accuracy": 0.85,
+        "mean_margin": 1.9186,
+        "mean_r_chosen": 0.8348,
+        "mean_r_rejected": -1.0838,
+        "bt_loss": 0.3234
+      }
+    }
+  },
+  "bias": -3.8819541931152344,
+  "normalization_constant": 5.969437599182129,
+  "c_coef": 0.5,
+  "reload_parity_verified": true
+}

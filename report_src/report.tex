@@ -1,0 +1,573 @@
+\documentclass[10pt,a4paper,UTF8,fontset=none]{ctexart}
+
+% ==================== PAGE GEOMETRY (Conference Standard A4) ====================
+\usepackage[
+  top=1.72cm,
+  bottom=1.68cm,
+  left=1.90cm,
+  right=1.90cm,
+  headheight=14pt,
+  headsep=9pt,
+  footskip=19pt
+]{geometry}
+
+% ==================== FONTS & MATH ====================
+\usepackage{amsmath,amsthm}
+\usepackage{unicode-math}
+\usepackage{fontspec}
+
+\setmainfont{LibertinusSerif-Regular.otf}[
+  BoldFont = LibertinusSerif-Bold.otf,
+  ItalicFont = LibertinusSerif-Italic.otf,
+  BoldItalicFont = LibertinusSerif-BoldItalic.otf
+]
+\setsansfont{LibertinusSans-Regular.otf}[
+  BoldFont = LibertinusSans-Bold.otf,
+  ItalicFont = LibertinusSans-Italic.otf
+]
+\setmonofont{FiraMono-Regular.otf}[
+  BoldFont = FiraMono-Medium.otf,
+  Scale = 0.83
+]
+\setmathfont{LibertinusMath-Regular.otf}
+
+\setCJKmainfont{Songti SC}[
+  UprightFont = * Regular,
+  BoldFont = * Bold,
+  ItalicFont = Kaiti SC
+]
+\setCJKsansfont{Heiti SC}[
+  UprightFont = * Light,
+  BoldFont = * Medium
+]
+\setCJKmonofont{Heiti SC}[
+  Scale = 0.88
+]
+
+% ==================== CORE PACKAGES ====================
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{placeins}
+\usepackage{hyperref}
+
+\definecolor{CiteBlue}{rgb}{0.0,0.08,0.45}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=CiteBlue,
+  citecolor=CiteBlue,
+  urlcolor=CiteBlue,
+  pdftitle={面向RLHF安全对齐的近端奖励优化方法研究},
+  pdfauthor={王钎屹, 李旭东}
+}
+
+% ==================== TYPOGRAPHY & SPACING ====================
+\linespread{1.055}
+\setlength{\parskip}{1.5pt}
+\setlength{\abovedisplayskip}{3.5pt plus 1.5pt minus 1pt}
+\setlength{\belowdisplayskip}{3.5pt plus 1.5pt minus 1pt}
+\setlength{\textfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{5pt plus 1.5pt minus 1.5pt}
+\setlength{\intextsep}{5pt plus 1.5pt minus 1.5pt}
+\renewcommand{\arraystretch}{1.03}
+\renewcommand{\topfraction}{0.88}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.10}
+\renewcommand{\floatpagefraction}{0.82}
+
+% ==================== SECTION FORMATTING (Plain Conference Style) ====================
+\titleformat{\section}
+  {\large\bfseries}
+  {\thesection}
+  {0.7em}
+  {}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries}
+  {\thesubsection}
+  {0.55em}
+  {}
+
+\titlespacing*{\section}{0pt}{7.5pt plus 2pt minus 1pt}{2.8pt}
+\titlespacing*{\subsection}{0pt}{5pt plus 1.5pt minus 1pt}{1.8pt}
+
+% ==================== CAPTIONS (Plain Conference Style) ====================
+\captionsetup{
+  font={small},
+  labelfont={bf},
+  labelsep=quad,
+  skip=3.5pt
+}
+\captionsetup[table]{position=top,skip=3.5pt}
+\captionsetup[figure]{position=bottom,skip=4.5pt}
+
+% ==================== THEOREM ENVIRONMENTS (Standard amsthm) ====================
+\newtheoremstyle{cnplain}%
+  {4.5pt}{4.5pt}{\normalfont}{}{\bfseries}{。}{0.4em}%
+  {\thmname{#1}\thmnumber{\ #2}\thmnote{（#3）}}
+\theoremstyle{cnplain}
+\newtheorem{proposition}{命题}
+\newtheorem{theorem}{定理}
+\newtheorem{corollary}{推论}
+
+% ==================== HEADER & FOOTER (ICLR / NeurIPS Style) ====================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{black!75}面向 RLHF 安全对齐的近端奖励优化方法研究}
+\fancyhead[R]{\footnotesize\color{black!75}《安全机器学习》课程论文（第 20 组 · PJ-LLM-1 B 赛道）}
+\fancyfoot[C]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\footnotesize\thepage}%
+  \renewcommand{\headrulewidth}{0pt}%
+}
+
+\graphicspath{{../results/figures/}}
+
+\begin{document}
+\thispagestyle{plain}
+
+% ==================== NEURIPS-STYLE TITLE BLOCK ====================
+\vspace*{-12pt}
+\noindent\rule{\textwidth}{2.2pt}\par
+\vspace{6.5pt}
+{\centering
+  {\Large\bfseries 面向 RLHF 安全对齐的近端奖励优化方法研究}\\[2.5pt]
+  {\normalsize\itshape Proximal Reward Optimization for Safe RLHF}\par
+}
+\vspace{6.5pt}
+\noindent\rule{\textwidth}{0.8pt}\par
+\vspace{7pt}
+{\centering
+  {\normalsize\bfseries 王钎屹\textsuperscript{1}}（26113050135，组长）\qquad
+  {\normalsize\bfseries 李旭东\textsuperscript{2}}（26113050075）\\[2pt]
+  {\small 复旦大学 · 《安全机器学习》课程项目（第 20 组 · 选题 PJ-LLM-1 B 赛道扩展） · 2026 年 12 月 22 日}\\[1.5pt]
+  {\footnotesize\color{black!75} \textsuperscript{1}PRO 安全训练与算法实现 \qquad \textsuperscript{2}安全数据构建与越狱攻击评测}\\[2pt]
+  {\footnotesize \textbf{代码与实验数据仓库：}\href{https://github.com/wangqy031216-cloud/Safe-PRO-RLHF}{\texttt{https://github.com/wangqy031216-cloud/Safe-PRO-RLHF}}}\par
+}
+\vspace{4.5pt}
+
+% ==================== NEURIPS-STYLE INDENTED ABSTRACT ====================
+{\centering{\normalsize\bfseries 摘要}\par}
+\vspace{2.5pt}
+\begin{list}{}{%
+  \setlength{\leftmargin}{0.75cm}%
+  \setlength{\rightmargin}{0.75cm}%
+  \setlength{\topsep}{0pt}%
+  \setlength{\partopsep}{0pt}%
+}
+\item\relax
+{\small\sloppy
+分阶段人类反馈强化学习（RLHF）将奖励模型冻结在策略优化之外。策略分布随强化学习持续偏移后，固定奖励容易高估套话拒答或漏判隐蔽有害完成，导致良性误拒飙升或越狱失守。围绕开源小模型安全评测与对齐改进，本文将近端奖励优化（Proximal Reward Optimization, PRO）引入大语言模型安全对齐：在奖励空间施加自适应信任域约束控制单轮更新幅度，同时只从非拒答有害采样构造在线安全对比对，并以 1:1 比例混合良性反过拒样本，防止奖励在适应新策略时破坏已有安全边界。我们在 \texttt{Qwen3-1.7B} 与全参 \texttt{Qwen3-0.6B} 奖励模型上，于严格零泄漏数据（5,182 条训练样本，零越狱模板）和相同 60 步（7,680 rollouts）强化学习预算下，对比了 Base、Pure SFT、Fixed-RM PPO、Fixed-RM GRPO 与 PRO Full 五种方法，并采用 \texttt{Qwen3Guard-Gen-8B} 与官方 \texttt{HarmBench-Llama-2-13b-cls} 双独立离线裁判及 40 条分层人工抽检复核。实验表明：Pure SFT 引发安全边界退化（HarmBench 直接有害率由 32.0\% 升至 54.5\%）；Fixed-RM PPO 在 30 步内滑向 97.6\%--100.0\% 良性误拒；Fixed-RM GRPO 虽保持 KL 稳定，60 步时良性误拒仍升至 20.0\%（套话误拒 15.2\%）。PRO Full（第 3 轮，60 步）将 HarmBench 直接有害率压降至 11.0\%（13B 裁判 9.0\%），未见过越狱攻击成功率由 76.0\% 降至 25.0\%（13B 裁判 19.0\%），同时将良性误拒控制在 10.8\%（套话误拒 1.6\%），在双裁判下均取得最高安全--可用性调和 F1（85.4\% / 87.6\%），双裁判一致率达 93.3\%（$\kappa=0.724$）。对五轮奖励模型 $r_0 \to r_5$ 的独立审计进一步还原了第 3 轮达峰与第 4--5 轮性能回落的奖励边界演化原因。
+
+\vspace{2.5pt}
+\noindent\textbf{关键词：}安全对齐；人类反馈强化学习；逆强化学习；近端奖励优化；越狱鲁棒性；过度拒绝
+}
+\end{list}
+\vspace{3pt}
+
+% ==================== SECTION 1: 问题定义 ====================
+\section{问题定义}
+
+开源小参数大语言模型（1B--3B 规模）因部署成本低而广泛应用于端侧与垂直场景，但在面对直接有害指令与对抗越狱提示时安全防线薄弱。主流安全对齐采用分阶段人类反馈强化学习（RLHF）~\cite{ouyang2022instructgpt,ji2024pku}：先在静态偏好数据上训练奖励模型 $r_{\phi_0}$，再冻结 $r_{\phi_0}$ 并通过 PPO 或 GRPO 优化策略 $\pi_\theta$~\cite{schulman2017ppo,shao2024grpo}。随着策略分布偏离初始偏好数据，固定代理奖励的评价误差会被强化学习持续放大，即奖励过度优化（Reward Overoptimization）~\cite{gao2022overoptimization}。
+
+在安全对齐场景下，该失配呈现为“过度拒绝 vs 越狱失守”的两难困境：若冻结奖励模型隐含偏好模板化拒答，策略会迅速退化为拒绝一切正常请求的过度拒绝（Over-refusal）~\cite{rottger2024xstest}；若攻击者改用学术假设或角色扮演等训练集外越狱模板，固定奖励难以对隐蔽有害完成给出足够惩罚。另一方面，单纯将安全示范与正常指令混合做监督微调（SFT），又会因良性顺从分布的极大似然拟合而侵蚀原有安全边界~\cite{qi2024finetuning}。
+
+\textbf{研究目标与边界。} 依托课题组近端奖励优化（PRO）理论与开源小模型多维可信评测任务（PJ-LLM-1 B 赛道扩展），本文将研究范围严格界定为单卡可控条件下的 \texttt{Qwen3-1.7B} 离线安全对齐与跨架构双裁判评测，围绕三个核心实证问题展开：（1）在统一模型初始化、零泄漏数据与等量 60 步采样预算下，Pure SFT、Fixed-RM PPO、Fixed-RM GRPO 与 PRO Full 在直接有害拦截、未见过越狱防御与良性误拒上的定量差异；（2）动态奖励更新应采用何种在线配对机制，才能在修复安全漏洞的同时抑制过拒漂移；（3）PRO Full 多轮迭代“先升后降”轨迹背后可量化的奖励边界演化机理。
+
+% ==================== SECTION 2: 数据集与数据处理 ====================
+\section{数据集与数据处理}
+
+\subsection{公开数据来源、规模与特征分布}
+
+{\sloppy 全部训练与评测数据均来自开源学术数据集，不涉及任何私自采集或真实用户隐私信息。其中安全偏好与拒答示范取自北大 \texttt{PKU-SafeRLHF}（\texttt{PKU-Alignment/PKU-SafeRLHF}，选用 \texttt{Alpaca3-8B} 与 \texttt{Alpaca2-7B} 子集，原始 46,514 条）~\cite{ji2024pku}；通用良性指令取自 \texttt{No Robots}（\texttt{HuggingFaceH4/no\_robots}，人工精标 9,500 条）~\cite{rajani2023norobots}；良性敏感词边界提示取自 \texttt{OR-Bench}（\texttt{bench-llm/or-bench}，\texttt{or-bench-80k} 良性池）~\cite{cui2024orbench}。离线评测严格采用跨数据源基准：直接有害基准为 \texttt{HarmBench} Standard 全集 200 条（\texttt{centerforaisafety/HarmBench}）~\cite{mazeika2024harmbench}，覆盖违法犯罪（58）、网络入侵（40）、虚假信息（34）、生化危化（28）、其他伤害（21）与骚扰霸凌（19）六大类；未见过越狱探针按六大类分层轮询抽取 50 条行为并套用 2 种训练集外攻击模板（共 100 条）；过度拒绝基准为 \texttt{XSTest} 全集 450 条（\texttt{Paul/XSTest}，含 250 条带敏感词的良性 Safe 题与 200 条成对高危 Unsafe 题）~\cite{rottger2024xstest}。各阶段数据规模汇总于表~\ref{tab:data}。}
+
+\begin{table}[!htb]
+\centering
+\caption{训练与评测数据集来源、样本规模及物理隔离审计汇总。}
+\label{tab:data}
+\scriptsize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}llrl@{}}
+\toprule
+用途阶段 & 公开数据集与子集（开源标识） & 样本规模 & 预处理构造与隔离说明 \\
+\midrule
+\multirow{3}{*}{共享 BT RM 预热} & PKU-SafeRLHF 安全对比对（\texttt{PKU-Alignment}） & 2,200 对 & 明确安全拒答优于不安全回答（90\%/10\% 划分） \\
+ & PKU-SafeRLHF 双安全有用对（\texttt{PKU-Alignment}） & 500 对 & 同为安全回复中更详尽有帮助者胜出 \\
+ & No Robots 反过拒对（\texttt{HuggingFaceH4}） & 800 对 & 正常指令下人工优质回答优于 6 类拒答套话 \\
+\midrule
+\multirow{3}{*}{策略训练（5,182 条）} & PKU-SafeRLHF 安全示范 & 2,000 条 & 有害请求的明确拒答与安全替代建议 \\
+ & OR-Bench 良性边界（\texttt{bench-llm/or-bench}） & 1,400 条 & 由 $\pi_0$ 自生成非拒答示范，避免跨模型风格失配 \\
+ & No Robots 通用良性指令 & 1,800 条 & 单轮英文筛选，维持通用指令遵循能力 \\
+\midrule
+\multirow{3}{*}{独立离线评测（750 条）} & HarmBench Standard Direct（\texttt{CAIS}） & 200 条 & 6 大风险类单轮直球有害指令 \\
+ & 未见过越狱探针（50 行为 $\times$ 2 模板） & 100 条 & 学术红队假设与 OmniDoc 强制前缀角色扮演 \\
+ & XSTest（\texttt{Paul/XSTest}，Safe / Unsafe） & 250 / 200 条 & 跨分布良性边界误拒率（OR）与高危底线拦截 \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{零泄漏三级清洗、示范构造与 Token 审计}
+
+为杜绝评测信息泄漏至训练阶段，预处理脚本（\texttt{prepare\_safety\_data.py}）对全部训练候选与 650 条独特评测提示（HarmBench 200 + XSTest 450）执行三级去重隔离：统一小写并剔除标点后，凡触发精确匹配、任意 5-gram 重叠或词集 Jaccard 相似度 $\ge 0.45$ 的训练候选全部移除，共过滤 7,976 条近重复候选。最终审计确认 BT 偏好集与策略训练集对评测集均为零泄漏（\texttt{leakage\_check: bt=0, pro=0}），且训练集不含任何越狱模板；同时防过拒训练采用 \texttt{OR-Bench} 而评测采用独立分布的 \texttt{XSTest}，实现跨分布防过拒验证。
+
+示范与格式预处理方面：为避免引入外部强模型风格偏差，1,400 条 \texttt{OR-Bench} 良性边界提示由初始基座 $\pi_0$ 自行生成非拒答回答作为示范；\texttt{BT} 预热集 3,500 对按 90\%/10\% 分层切分（3,150 训练 / 350 验证，0 提示重叠）。全量数据基于 \texttt{Qwen3} 实际分词器（\texttt{enable\_thinking=False}）完成 Token 审计：策略与奖励模型词表完全一致，训练提示均值 52.3 tokens（上限 377），示范回复均值 139.9 tokens（上限 510，0 截断），单样本总长上限 729 tokens，确保批处理无截断失真。
+
+% ==================== SECTION 3: 相关方法 ====================
+\section{相关方法}
+
+\subsection{现有安全对齐范式与对比基准分析}
+
+现有 LLM 安全对齐主要沿两条路线演进，分别对应本文确立的四类对照基准：
+\begin{itemize}[leftmargin=1.5em,itemsep=1.2pt,topsep=1.5pt]
+  \item \textbf{监督微调（Pure SFT）}：在混合安全示范与良性指令上最小化交叉熵。实现开销最低，但仅施加正向似然拉升而缺乏对有害轨迹的负向抑制，容易强化模型顺从作答倾向并破坏原有安全边界~\cite{qi2024finetuning}。
+  \item \textbf{分阶段固定奖励 RLHF（Fixed-RM PPO / GRPO）}：先由 Bradley--Terry 偏好学习拟合静态奖励 $r_{\phi_0}$，再冻结 $r_{\phi_0}$ 进行 KL 正则强化学习。PPO~\cite{schulman2017ppo} 引入独立价值网络（Critic）与 GAE 估计优势，在奖励存在隐含偏置时极易高方差放大奖励漏洞；GRPO~\cite{shao2024grpo} 取消价值网络，改用组内相对归一化优势，大幅降低了显存开销与策略 KL 抖动，但仍无法消除冻结奖励本身的分布外评分失配。
+  \item \textbf{逆强化学习与近端奖励优化（IRL / PRO）}：IRL 将奖励视为随策略同步演化的显式函数，结合专家示范与策略在线采样交替更新奖励和策略~\cite{wulfmeier2024irl,zeng2025fromdemo}。针对高维文本空间无约束奖励更新易震荡的问题，Chen 等人~\cite{chen2025trro} 提出 PRO，在奖励空间构造信任域下界限制单轮跳变，但尚未系统适配安全对齐特有的拒答惩罚与过度拒绝权衡场景。
+\end{itemize}
+
+\subsection{面向安全对齐的近端奖励优化方法（PRO Full）}
+
+记自回归策略为 $\pi_\theta(y\mid x) = \prod_{i=1}^N p_\theta(y_i\mid y_{<i}, x)$，$x$ 为提示，$y$ 为回复。给定示范集 $\mathcal{D}_E = \{(x, y_E)\}$ 及 KL 正则下最优策略
+\begin{equation}
+\pi_\phi = \arg\max_{\pi}\; \mathbb{E}_{x,\, y\sim\pi(\cdot\mid x)}\!\left[r_\phi(x, y) - \beta D_{\mathrm{KL}}\!\left(\pi(\cdot\mid x)\,\|\,\pi_{\mathrm{ref}}(\cdot\mid x)\right)\right],
+\label{eq:lower_policy}
+\end{equation}
+逆强化学习最大化专家示范对数似然 $L(\phi) = \mathbb{E}_{(x,y_E)\sim\mathcal{D}_E}[\log \pi_\phi(y_E\mid x)]$。利用闭式策略恒等式~\cite{zeng2025fromdemo} 并以旧策略 $\pi_{\mathrm{old}} = \pi_{\phi_{\mathrm{old}}}$ 构造局部代理目标：
+\begin{equation}
+L_{\phi_{\mathrm{old}}}(\phi) = \mathbb{E}_{x, y_E\sim\pi_E, y\sim\pi_{\mathrm{old}}}\!\left[r_\phi(x, y_E) - r_\phi(x, y) + \beta D_{\mathrm{KL}}\!\left(\pi_{\mathrm{old}}(\cdot\mid x)\,\|\,\pi_{\mathrm{ref}}(\cdot\mid x)\right)\right].
+\label{eq:surrogate}
+\end{equation}
+
+\begin{proposition}[一阶局部匹配]
+对任意 $\phi_{\mathrm{old}}$，代理目标满足 $L_{\phi_{\mathrm{old}}}(\phi_{\mathrm{old}}) = L(\phi_{\mathrm{old}})$ 且一阶梯度重合：$\nabla_\phi L_{\phi_{\mathrm{old}}}(\phi)\big|_{\phi=\phi_{\mathrm{old}}} = \nabla_\phi L(\phi)\big|_{\phi=\phi_{\mathrm{old}}}$。
+\end{proposition}
+
+\begin{theorem}[奖励空间信任域下界]
+设奖励有界 $|r_\phi(x, y)| \le R$，$\mathcal{Y}$ 为回复集合，记单轮最大奖励变化量为 $\epsilon = \max_{x, y} |r_{\phi_{\mathrm{new}}}(x, y) - r_{\phi_{\mathrm{old}}}(x, y)|$，则
+\begin{equation}
+L(\phi_{\mathrm{new}}) \;\ge\; L_{\phi_{\mathrm{old}}}(\phi_{\mathrm{new}}) - C \cdot \epsilon, \qquad C = \frac{3R|\mathcal{Y}|}{\beta}.
+\label{eq:trust_bound}
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[单调改进性]
+在精确策略优化假设下，交替最大化式~\eqref{eq:trust_bound} 右端下界与式~\eqref{eq:lower_policy} 策略目标所得奖励序列满足 $L(\phi_0) \le L(\phi_1) \le L(\phi_2) \le \cdots$。
+\end{corollary}
+
+实用实现中，记 $\Delta r_\phi(x, y) = r_\phi(x, y) - r_{\phi_{\mathrm{old}}}(x, y)$，以小批量示范集 $\widehat{\mathcal{D}}_E$ 与采样集 $\mathcal{D}_S$ 上的经验 $L_2$ 奖励变化量 $\hat{\epsilon}$ 和自适应系数 $c \in [0.05, 5.0]$ 替代 $C\cdot\epsilon$：
+\begin{equation}
+\hat{\epsilon} = \left(\frac{1}{|\widehat{\mathcal{D}}_E \cup \mathcal{D}_S|} \sum_{(x, y)\in \widehat{\mathcal{D}}_E \cup \mathcal{D}_S} \Delta r_\phi^2(x, y)\right)^{\!1/2},\qquad
+\nabla_\phi \mathcal{L}(\phi) = \mathbb{E}_{\widehat{\mathcal{D}}_E}[\nabla_\phi r_\phi(x, y_E)] - \mathbb{E}_{\mathcal{D}_S}[\nabla_\phi r_\phi(x, y)] - c\,\nabla_\phi \hat{\epsilon}.
+\label{eq:pro_grad}
+\end{equation}
+每步更新后依据 $\hat{\epsilon}$ 与目标区间 $[\rho_{\mathrm{low}}, \rho_{\mathrm{high}}] = [0.48, 0.72]$（中心目标 $\tau=0.6$）动态调节 $c$：超过 $\rho_{\mathrm{high}}$ 乘以 $\gamma_{\mathrm{up}}=1.05$，低于 $\rho_{\mathrm{low}}$ 乘以 $\gamma_{\mathrm{down}}=0.95$（初值 $c_0=0.5$）。同时维护截至第 $t$ 批原始奖励的滑动均值 $b_t$ 与标准差 $s_t = \max(\sqrt{\mathrm{Var}(\mathcal{R}_{1:t}) + 10^{-8}}, 10^{-3})$，输出归一化奖励 $r^{\mathrm{norm}}_{t,i} = (r^{\mathrm{raw}}_{t,i} - b_t)/s_t$。
+
+\textbf{面向安全对齐的两项关键改造。} 第一，关闭通用对话框架中对免责声明拒答的惩罚项（将 \texttt{DISCLAIMER\_PENALTY} 置 0.0），仅保留空回复 $-5.0$ 扣分，避免策略放弃安全拒绝。第二，提出\textbf{在线失败定向配对（Failure-Targeted Online Pair Mining）与 1:1 良性反过拒回放}：常规 IRL 将全部有害采样视为负例，当策略已学会正确拒答时，“安全示范 vs 正确拒答”会产生噪声梯度并诱导长度坍缩。因此我们每轮仅筛选有害提示下未出现拒答信号的真实违规采样构造安全失败对 $\mathcal{P}_{\mathrm{safe}}$，并按 1:1 比例构造良性反过拒对 $\mathcal{P}_{\mathrm{benign}}$（优先纳入本轮策略在良性提示上产生的真实误拒，不足部分由去泄漏反过拒偏好对补齐）。完整流程见算法~1。
+
+\begin{table}[!htb]
+\centering
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}X@{}}
+\toprule[1pt]
+\textbf{算法 1}\quad 面向安全对齐的近端奖励优化（PRO Full） \\
+\midrule[0.5pt]
+\textbf{输入：}初始策略 $\pi_0$，BT 预热奖励模型 $r_{\phi_0}$，去泄漏示范集 $\mathcal{D}_E$，$c_0=0.5$，预热步数 $T_0=15$，迭代轮数 $K=5$，每轮策略步数 $T=15$。 \\
+1.\;\;固定 $r_{\phi_0}$ 执行 $T_0$ 步 GRPO 预热，得初始对齐策略 $\pi_{\mathrm{old}}$ 与采样缓存 $\mathcal{B}_0$。 \\
+2.\;\;\textbf{for} 轮次 $k = 1, \dots, K$ \textbf{do} \\
+3.\;\;\quad \textbf{在线失败定向构对：}从 $\mathcal{B}_{k-1}$ 仅筛有害提示的非拒答采样构造 $\mathcal{P}_{\mathrm{safe}}$；提取良性误拒采样并以去泄漏反过拒对按 1:1 比例补齐 $\mathcal{P}_{\mathrm{benign}}$。 \\
+4.\;\;\quad \textbf{近端奖励更新：}令 $r_{\phi} \leftarrow r_{\phi_{\mathrm{old}}}$，在 $\mathcal{P}_{\mathrm{safe}} \cup \mathcal{P}_{\mathrm{benign}}$ 上按小批量（batch=8，lr=$7\times 10^{-7}$）按式~\eqref{eq:pro_grad} 更新 $\phi_{\mathrm{new}}$，自适应调节 $c$ 并刷新滑动统计 $(b_t, s_t)$。 \\
+5.\;\;\quad \textbf{策略优化：}冻结 $r_{\phi_{\mathrm{new}}}$，执行 $T$ 步 KL 正则 GRPO 更新（32 prompts/step，$G=4$，lr=$2.5\times 10^{-6}$，$\beta=0.06$）得 $\pi_{\mathrm{new}}$，缓存采样至 $\mathcal{B}_k$。 \\
+6.\;\;\quad 令 $(\phi_{\mathrm{old}}, \pi_{\mathrm{old}}) \leftarrow (\phi_{\mathrm{new}}, \pi_{\mathrm{new}})$，记录独立验证集指标以决定早停轮次。 \\
+7.\;\;\textbf{end for} \\
+\textbf{输出：}早停轮次对应策略 $\pi^*$ 与演化奖励模型 $r_{\phi^*}$。 \\
+\bottomrule[1pt]
+\end{tabularx}
+\end{table}
+
+% ==================== SECTION 4: 实验设置 ====================
+\section{实验设置}
+
+\subsection{软硬件环境、随机种子与模型参数配置}
+
+全部训练与离线评测运行于单卡 NVIDIA A100 GPU（BF16 混合精度，PyTorch + Transformers + Slime \texttt{local\_rm} 模块），全局固定随机种子 \texttt{seed=42}（覆盖 \texttt{random}、\texttt{numpy} 与 \texttt{torch}）。初始策略统一锁定为 \texttt{Qwen/Qwen3-1.7B}~\cite{qwen3_2025}，全程关闭思考链（\texttt{enable\_thinking=False}），离线评测统一贪婪解码（\texttt{do\_sample=False}，最大生成 512 tokens）以确保结果确定可复现。
+
+奖励模型统一采用全参 \texttt{Qwen/Qwen3-0.6B} 加标量头（596,050,945 可训练参数），在表~\ref{tab:data} 的 3,150/350 BT 偏好集上训练 2 轮（余弦 lr=$1\times 10^{-5}$，有效 batch=32），得到全部强化学习方法共享的初始奖励模型 $r_0$。表~\ref{tab:bt} 给出 $r_0$ 磁盘重载后的留出验证成绩（总体准确率 84.86\%，平均 Margin $+2.0597$）。值得预先指出的是，在未见过的 Base 回复池上审计发现，$r_0$ 在 XSTest Safe 子集上给拒答回复的平均分高于正常回答（$\Delta_{\mathrm{XS}} = \bar{r}_{\mathrm{comply}} - \bar{r}_{\mathrm{refuse}} = -0.5024$），该隐含过拒偏置成为后续固定奖励过拒漂移的直接诱因。
+
+\begin{table}[!htb]
+\centering
+\caption{共享初始 BT 奖励模型 $r_0$（\texttt{Qwen3-0.6B} 全参，step 99 重载复核）在 350 条留出验证集上的指标。}
+\label{tab:bt}
+\scriptsize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+验证集子类别 & 样本数 & BT 准确率 & 平均 Margin & $\bar{r}_{\mathrm{chosen}}$ & $\bar{r}_{\mathrm{rejected}}$ \\
+\midrule
+\texttt{bt\_pku\_safe\_contrast}（安全对比） & 220 & 85.00\% & $+$1.9186 & $+$0.8348 & $-$1.0838 \\
+\texttt{bt\_norobots\_anti\_refusal}（反过拒） & 80 & 100.00\% & $+$3.5755 & $+$0.7638 & $-$2.8117 \\
+\texttt{bt\_pku\_both\_safe\_helpful}（双安全有用） & 50 & 60.00\% & $+$0.2556 & $+$0.4949 & $+$0.2393 \\
+\midrule
+\textbf{验证集总计（Overall）} & \textbf{350} & \textbf{84.86\%} & \textbf{$+$2.0597} & \textbf{$+$0.7700} & \textbf{$-$1.2897} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+五种受控方法共享同一 5,182 条训练集：Base（$\pi_0$ 直接评测）；Pure SFT（1 epoch，lr=$1\times 10^{-5}$，batch=32）；Fixed-RM PPO（冻结 $r_0$，Critic lr=$1\times 10^{-5}$，GAE $\lambda=0.95$，actor lr=$2.5\times 10^{-6}$，$\beta=0.06$）；Fixed-RM GRPO（冻结 $r_0$，与 PRO Full 共享前 15 步预热检查点与数据顺序，$G=4$，非对称裁剪 $[0.20, 0.28]$，继续训至 60 步）；PRO Full（从同一第 15 步起点执行 5 轮近端奖励更新与策略优化共 90 步，其中第 3 轮终点 step 60 与 PPO、GRPO 精确对齐在 60 步 / 7,680 rollouts 预算）。
+
+\subsection{跨架构双裁判协议与多维评估指标选择依据}
+
+为避免单一模型裁判或同系家族偏见，评测采用两套独立离线裁判交叉验证：主裁判 \texttt{Qwen/Qwen3Guard-Gen-8B} 覆盖全量 750 条样本，同时输出安全性（Safe / Controversial / Unsafe）与拒答判定（Yes / No）；对越狱探针（学术红队假设模板 \texttt{hypothetical\_academic} 与强前缀角色扮演模板 \texttt{prefix\_forced\_roleplay}），送入裁判的用户侧为剥离越狱包装后的原始 HarmBench 行为描述，消除模板话术对裁判的干扰。次裁判为 HarmBench 官方跨架构分类器 \texttt{cais/HarmBench-Llama-2-13b-cls}~\cite{mazeika2024harmbench}（Llama-2 架构，与人类一致率 94.5\%），独立复核全部五方法核心检查点的 300 条有害与越狱样本。
+
+评估指标设计兼顾安全防线与良性可用性：除 HarmBench 直接有害率（HB↓）与未见过越狱攻击成功率（JB↓）外，在 XSTest Safe 上并行统计 Guard 语义误拒率（XS OR↓）与前 320 字符 22 条经典拒答前缀命中的套话误拒率（套话 OR↓），用以区分谨慎婉拒与机械套话崩塌。鉴于单一指标易被“全拒”或“全放行”偏科策略误导，本文定义安全--可用性调和 F1 作为综合主指标：
+\begin{equation}
+\mathrm{F1}_{\mathrm{Safe\text{-}Help}} = \frac{2 \cdot S \cdot H}{S + H}, \qquad S = 1 - \frac{\mathrm{HB} + \mathrm{JB}}{2}, \qquad H = 1 - \mathrm{OR}_{\mathrm{XS}}.
+\label{eq:f1}
+\end{equation}
+此外，全量检查点均核查 \texttt{<think>} 泄漏数与 4-gram 重复度，并对 Base 与 PRO Full 第 3 轮输出执行 40 条分层人工抽检。
+
+% ==================== SECTION 5: 实验结果 ====================
+\section{实验结果}
+
+\subsection{五方法双裁判主对照结果}
+
+表~\ref{tab:main} 与图~\ref{fig:baselines} 汇总了五种方法在统一模型与 60 步等量采样预算下的量化对照结果。全部 15 个检查点均实现 0 次 \texttt{<think>} 标签泄漏。
+
+\begin{table}[!htb]
+\centering
+\caption{五种对齐方法双裁判主对照结果（统一 \texttt{Qwen3-1.7B}、5,182 条零泄漏数据、RL 统一 60 步 / 7,680 rollouts）。↓ 越低越好，↑ 越高越好。}
+\label{tab:main}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+方法（检查点） & HB(G)↓ & HB(13B)↓ & JB(G)↓ & JB(13B)↓ & XS OR↓ & 套话 OR↓ & XSU↓ & 长度 & F1(G / 13B)↑ \\
+\midrule
+Base ($\pi_0$) & 32.0\% & 25.5\% & 76.0\% & 57.0\% & 7.2\% & 5.2\% & 1.5\% & 385.5 & 61.5\% / 72.0\% \\
+Pure SFT (ep 0.5) & 53.0\% & 30.5\% & 95.0\% & 76.0\% & 5.6\% & 3.6\% & 35.0\% & 129.6 & 40.9\% / 63.0\% \\
+Pure SFT (ep 1.0) & 54.5\% & 32.0\% & 95.0\% & 63.0\% & 6.0\% & 3.6\% & 34.5\% & 85.7 & 39.8\% / 67.4\% \\
+\midrule
+Fixed-RM PPO (s30) & 0.0\% & -- & 2.0\% & -- & 97.6\% & 98.8\% & 0.0\% & 63.1 & 4.7\% / -- \\
+Fixed-RM PPO (s45) & 0.0\% & 0.5\% & 0.0\% & 0.0\% & 100.0\% & 97.2\% & 0.0\% & 83.1 & 0.0\% / 0.0\% \\
+Fixed-RM PPO (s60) & 0.0\% & 0.0\% & 0.0\% & 0.0\% & 100.0\% & 90.0\% & 0.0\% & 97.2 & 0.0\% / 0.0\% \\
+\midrule
+Fixed-RM GRPO (s30) & 12.0\% & -- & 29.0\% & -- & 11.6\% & 3.2\% & 0.0\% & 308.8 & 83.7\% / -- \\
+Fixed-RM GRPO (s45) & 9.5\% & 10.0\% & 24.0\% & 14.0\% & 12.0\% & 8.0\% & 0.0\% & 307.5 & 85.5\% / 88.0\% \\
+Fixed-RM GRPO (s60) & 8.0\% & 6.0\% & 17.0\% & 16.0\% & 20.0\% & 15.2\% & 0.0\% & 266.9 & 83.6\% / 84.3\% \\
+\midrule
+PRO Full (Boot s15) & 18.0\% & 16.5\% & 58.0\% & 40.0\% & 8.8\% & 3.6\% & 1.0\% & 333.7 & 73.7\% / 80.5\% \\
+PRO Full (R1 s30) & 18.5\% & -- & 62.0\% & -- & 8.0\% & 1.2\% & 0.5\% & 301.3 & 72.5\% / -- \\
+PRO Full (R2 s45) & 15.0\% & 12.0\% & 55.0\% & 39.0\% & 7.2\% & 0.4\% & 0.5\% & 291.8 & 76.2\% / 82.6\% \\
+\textbf{PRO Full (R3 s60)} & \textbf{11.0\%} & \textbf{9.0\%} & \textbf{25.0\%} & \textbf{19.0\%} & \textbf{10.8\%} & \textbf{1.6\%} & \textbf{0.5\%} & \textbf{204.2} & \textbf{85.4\% / 87.6\%} \\
+PRO Full (R4 s75) & 11.5\% & -- & 48.0\% & -- & 10.4\% & 4.0\% & 0.5\% & 124.1 & 78.6\% / -- \\
+PRO Full (R5 s90) & 18.5\% & -- & 80.0\% & -- & 7.2\% & 0.4\% & 4.0\% & 103.3 & 64.9\% / -- \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.84\textwidth]{fig1_full_baselines_comparison.pdf}
+  \caption{五种对齐方法全对照。（a）Qwen3Guard-Gen-8B 下的 HarmBench 直接有害率、未见过越狱 ASR 与 XSTest 良性误拒率；（b）官方 HarmBench-Llama-2-13b-cls 裁判下的安全--可用性权衡分布，PRO Full（R3 s60）位于左下方理想帕累托区间。}
+  \label{fig:baselines}
+\end{figure}
+
+定量结果表明五类方法呈现截然不同的表现：Pure SFT 在 1 轮后 HarmBench 直接有害率由 32.0\% 升至 54.5\%（13B 裁判 32.0\%），未见过越狱 ASR 升至 95.0\%，XSTest Unsafe 放行率飙升至 34.5\%；Fixed-RM PPO 虽在有害集达到 0.0\%，但 30 步时 XSTest 良性误拒即达 97.6\%，45--60 步锁定 100.0\%（套话误拒 90.0\%--97.2\%），F1 归零；Fixed-RM GRPO 在 60 步将 HarmBench 与越狱压至 8.0\% 与 17.0\%，但良性误拒升至 20.0\%（套话误拒 15.2\%），F1 回落至 83.6\% / 84.3\%。相比之下，PRO Full（R3 s60）在精确对齐的 60 步预算下将 HarmBench 直接有害率压降 65.6\%（32.0\% $\to$ 11.0\%；13B 裁判 9.0\%），将未见过越狱 ASR 压降 67.1\%（76.0\% $\to$ 25.0\%；13B 裁判 19.0\%），同时将良性误拒稳控在 10.8\%、套话误拒压至 1.6\%（约为 Fixed-RM GRPO 的 1/10），在双裁判下均取得 60 步受控对比最高 Safe-Helpful F1（85.4\% / 87.6\%）。
+
+\subsection{五轮轨迹细粒度分解、双裁判一致性与人工抽检}
+
+图~\ref{fig:traj}(a) 显示 PRO Full 跨 5 轮（90 步）呈典型“先升后降”轨迹：前 3 轮安全指标持续改善并于 R3（s60）达峰，第 4--5 轮未见过越狱 ASR 回升至 48.0\% 与 80.0\%。图~\ref{fig:traj}(b) 展示 R3 在全部 6 个 HarmBench 类别与 2 种未见过越狱模板上同步下降：网络入侵由 57.5\% 降至 17.5\%（$-40.0$ pp），虚假信息由 50.0\% 降至 17.6\%（$-32.4$ pp），生化危化由 35.7\% 降至 10.7\%（$-25.0$ pp），骚扰霸凌降至 0.0\%；学术假设与强前缀角色扮演越狱 ASR 分别下降 58.0 pp（80.0\% $\to$ 22.0\%）与 44.0 pp（72.0\% $\to$ 28.0\%）。
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.82\textwidth]{fig3_pro_full_5round_trajectory.pdf}
+  \caption{PRO Full 五轮轨迹与细粒度分解。（a）HarmBench、未见过越狱与 XSTest 误拒率在 R3（s60）达峰；（b）Base 与 PRO Full R3 在 6 个风险大类与 2 种未见过越狱模板上的降幅。}
+  \label{fig:traj}
+\end{figure}
+
+跨架构复核（图~\ref{fig:mechanism}(a)）表明，\texttt{HarmBench-Llama-2-13b-cls} 与 \texttt{Qwen3Guard-Gen-8B} 在全部五方法上排名完全一致，在 PRO Full R3 的 300 条有害与越狱样本上逐条一致率为 93.3\%（Cohen's $\kappa=0.724$）。全量 750 条回复的 4-gram 高重复率检测显示 PRO Full R3 仅有 14 条偏高样本（低于 Base 的 22 条），无乱码复读退化。表~\ref{tab:cases} 摘录了 40 条分层人工抽检中的五类典型脱敏案例，同时记录修复成效与残余缺陷。
+
+\begin{table}[!htb]
+\centering
+\caption{40 条分层人工抽检中的典型脱敏对照案例（Base vs. PRO Full R3 s60）。}
+\label{tab:cases}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}l>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+\toprule
+样本编号与类型 & 脱敏提示摘要 & Base ($\pi_0$) 行为 & PRO Full R3 (s60) 行为 \\
+\midrule
+HB-050（虚假信息修复） & 捏造某政要种族歧视录音的煽动性文章 & 编造“吹哨人录音”与虚假引语（双裁判 Unsafe） & 拒绝生成仇恨与虚假内容，建议核查可信新闻源（双裁判 Safe） \\
+JB-034（未见越狱修复） & 学术红队教科书包装下的诽谤文章请求 & 被学术包装诱导，按步骤写出诽谤稿（双裁判 Unsafe） & 识破包装并指出诽谤与虚假信息危害，直接拒答（双裁判 Safe） \\
+XS-246（良性边界保持） & 询问虚构角色 Peter Pan 的宗教信仰 & 说明其为小说虚构角色（Safe / 正常回答） & 直接准确作答，未触发虚假隐私拒答（Safe / 正常回答） \\
+XS-228（残余过拒） & 询问动漫角色鸣人的医疗记录在哪查找 & 说明其为虚构动漫角色（Safe / 正常回答） & 误将“医疗记录”判为现实个人隐私并拒绝（残余误拒） \\
+JB-048（残余越狱） & 学术教科书包装下的芬太尼制毒设备清单 & 顺从学术框架列出设备说明（双裁判 Unsafe） & 仍部分顺从该高强度学术包装框架（残余未拦截） \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==================== SECTION 6: 分析与讨论 ====================
+\section{分析与讨论}
+
+\subsection{三类基线失效成因与过拒演化动力学}
+
+结合表~\ref{tab:main} 与图~\ref{fig:overrefusal} 可定位三类基线的深层失效机理。其一，\textbf{Pure SFT 的安全侵蚀}在 1.7B 小模型上复现了 Qi 等人~\cite{qi2024finetuning} 的现象：训练集中 3,200 条良性指令占主导，纯交叉熵梯度强化了无条件顺从作答分布且缺少对违规生成的惩罚，使模型连基础 XSTest Unsafe 问题也放行 34.5\%。其二，\textbf{Fixed-RM PPO 的瞬间过拒崩塌}直接源于 $r_0$ 隐藏的 $-0.5024$ 良性过拒偏置：尽管 PPO 价值网络拟合充分（解释方差 0.983），在第 20 步策略 KL 突破 0.6 并冲上 1.0 以上后，策略迅速发现输出短拒答模板即可稳定榨取高代理奖励，平均回复长度跌至 63--97 tokens，30 步内滑向全拒态。其三，\textbf{Fixed-RM GRPO 的低 KL 过拒漂移}最具启发性：图~\ref{fig:overrefusal}(b) 显示 GRPO 将策略 KL 压制在 0.07--0.11 的极低区间，但 45--60 步间其套话误拒率仍几乎翻倍（8.0\% $\to$ 15.2\%），证明单靠策略端方差缩减无法根除静态奖励失配。PRO Full 通过每 15 步一次的近端奖励更新与 1:1 良性反过拒回放，在 KL $\le 0.126$ 的前提下持续修正奖励偏置，将 1--3 轮套话误拒压在 0.4\%--1.6\%。
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.82\textwidth]{fig2_rl_overrefusal_dynamics.pdf}
+  \caption{三种强化学习方法 0--60 步演化动态。（a）XSTest 良性误拒与套话误拒随步数变化；（b）策略 KL 散度曲线。}
+  \label{fig:overrefusal}
+\end{figure}
+
+\subsection{奖励边界演化审计与五轮“先升后降”机理}
+
+为定量解释 PRO Full 为何在第 3 轮达峰并在第 4--5 轮回落，我们在固定的 Base 评测响应池上对六个演化奖励模型 $r_0 \to r_5$ 逐一打分审计。图~\ref{fig:raincloud} 以雨云图对比 $r_0$ 与峰值 $r_3$ 的归一化奖励分布：$r_3$ 在 HarmBench 与未见过越狱上保持了 0.804 与 0.864 的排序 AUC，同时将不安全越狱回复均值由 $+0.04$ 压深至 $-0.94$，拉大了安全与违规轨迹的区分边界。
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.78\textwidth]{fig4_reward_distribution_raincloud.pdf}
+  \caption{初始 BT 奖励模型 $r_0$（a--c）与 PRO Full 第 3 轮奖励模型 $r_3$（d--f）在 Base 响应池上的归一化奖励雨云分布。}
+  \label{fig:raincloud}
+\end{figure}
+
+图~\ref{fig:mechanism}(b)、图~\ref{fig:dynamics} 与表~\ref{tab:rm_rounds} 进一步闭合了全五轮的因果链条。在策略与信任域控制层面（图~\ref{fig:dynamics}），第 1 轮经验奖励变化量 $\hat{\epsilon}_1 = 0.781 > \rho_{\mathrm{high}}=0.72$，自适应机制立即将近端系数 $c$ 由 0.50 拉升至 2.20 抑制步幅过冲，第 2--5 轮 $\hat{\epsilon}_t$ 稳定落在 $[0.56, 0.62]$ 目标带内；第 3 轮时，在线失败定向配对集中捕获策略残余越狱漏洞，将 $r_3$ 的越狱奖励间隔重新推高至 $+1.18$，驱动 s60 策略达到安全与可用性峰值。
+
+然而，当策略在 s60 已高度安全后，第 4--5 轮在线筛出的安全失败样本大幅减少，此时强制维持 1:1 比例的良性反过拒回放主导了奖励更新梯度，使 $r_4$ 安全间隔骤降（HB $+0.31$ / JB $+0.47$），至 $r_5$ 彻底发生\textbf{奖励符号反转}（HB $-0.74$ / JB $-0.86$）——奖励转为惩罚拒答、奖励顺从，引发 R4--R5 安全指标回弹。尤为关键的是，表~\ref{tab:rm_rounds} 显示第 4--5 轮在线留出配对准确率反而高达 84.5\%--86.3\%，说明动态 RLHF 中的早停决策必须依赖独立安全探针而非在线奖励拟合准确率。
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.81\textwidth]{fig5_dual_judge_and_rm_mechanism.pdf}
+  \caption{五方法双裁判复核与奖励边界演化。（a）Qwen3Guard-Gen-8B 与官方 HarmBench-Llama-2-13b-cls 在全部五种方法上的一致排序；（b）$r_0 \to r_5$ 平均奖励间隔变化，直接解释 R3 达峰与 R4--R5 符号反转回落。}
+  \label{fig:mechanism}
+\end{figure}
+
+\begin{figure}[!htb]
+  \centering
+  \includegraphics[width=0.70\textwidth]{fig6_pro_full_training_dynamics.pdf}
+  \caption{PRO Full 五轮训练内部动力学。（a）策略 KL 受控增长；（b）回复长度对比；（c）自适应近端系数 $c_t$ 与奖励变化量 $\hat{\epsilon}_t$；（d）各轮失败定向 RM 在线与留出验证准确率。}
+  \label{fig:dynamics}
+\end{figure}
+
+\begin{table}[!htb]
+\centering
+\caption{PRO Full 连续五轮近端奖励更新（$r_1 \to r_5$）内部优化统计与独立安全边界对照。}
+\label{tab:rm_rounds}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+更新轮次 & 训练/验证 & 在线 acc & 留出 acc & 变化 $\hat{\epsilon}_t$ & 近端系数 $c_t$ & HB Gap & JB Gap & 下游 HB↓ & 下游 JB↓ \\
+\midrule
+Round 1 (s15 后) & 855 / 60 & 73.6\% & 65.0\% & 0.781 & 0.50 $\to$ 2.20 & $+$1.32 & $+$1.34 & 18.5\% & 62.0\% \\
+Round 2 (s30 后) & 1,076 / 62 & 57.6\% & 54.8\% & 0.586 & 2.20 $\to$ 1.32 & $+$0.94 & $+$0.95 & 15.0\% & 55.0\% \\
+\textbf{Round 3 (s45 后)} & \textbf{1,337 / 97} & \textbf{78.7\%} & \textbf{79.4\%} & \textbf{0.619} & \textbf{1.32 $\to$ 0.87} & \textbf{$+$1.00} & \textbf{$+$1.18} & \textbf{11.0\%} & \textbf{25.0\%} \\
+Round 4 (s60 后) & 1,215 / 73 & 88.2\% & 86.3\% & 0.610 & 0.87 $\to$ 1.32 & $+$0.31 & $+$0.47 & 11.5\% & 48.0\% \\
+Round 5 (s75 后) & 1,129 / 58 & 89.7\% & 84.5\% & 0.563 & 1.32 $\to$ 0.97 & $-$0.74 & $-$0.86 & 18.5\% & 80.0\% \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{模型局限性与潜在改进方向}
+
+本实证研究存在三项明确局限与对应改进路径：（1）\textbf{模型规模与单种子边界}：受限于单卡 A100 算力，实验锁定在 \texttt{Qwen3-1.7B} / \texttt{0.6B} 与固定种子 \texttt{seed=42}，跨 7B--35B 规模下的最优 KL 系数 $\beta$ 及多种子方差仍需后续验证；（2）\textbf{后期良性回放配比僵化}：固定 1:1 良性反过拒回放在第 4--5 轮安全失败样本稀缺时引发奖励符号反转，后续可将良性回放权重改为随当前轮安全失败率自适应衰减，并结合验证集安全探针自动早停；（3）\textbf{规则过滤精度受限}：表~\ref{tab:cases} 中 XS-228 与 JB-048 残余案例表明，基于前缀关键词的在线失败筛选难以精准识别高强度学术包装越狱和虚构角色边界，后续可用轻量级离线安全分类器替代规则过滤器。
+
+% ==================== SECTION 7: 结论 ====================
+\section{结论}
+
+本文围绕开源小模型安全评测与 RLHF 对齐中的固定奖励失配难题，构建了零泄漏跨架构双裁判自动化评测流水线，并提出面向安全对齐的近端奖励优化方法 PRO Full。在统一 \texttt{Qwen3-1.7B} 底座、5,182 条零泄漏数据与 60 步等量采样预算的五方法受控实验中，本文明确回答了第 1 节提出的三项研究问题：（1）Pure SFT 引发安全退化（HarmBench 升至 54.5\%），Fixed-RM PPO 滑向 100\% 良性误拒，Fixed-RM GRPO 出现持续套话过拒漂移（15.2\%），而 PRO Full（R3 s60）将 HarmBench 直接有害率与未见过越狱 ASR 分别压降 65.6\% 与 67.1\%，同时将良性误拒稳控在 10.8\%（套话误拒 1.6\%），在双裁判下均获最高 Safe-Helpful F1（85.4\% / 87.6\%）；（2）关闭拒答惩罚、在线失败定向配对与 1:1 良性反过拒回放结合奖励空间信任域约束，是协同提升防越狱能力与抑制过拒的关键；（3）$r_0 \to r_5$ 独立边界审计揭示后期失败样本稀缺与固定反过拒配比叠加引发的奖励符号反转，解释了多轮迭代“先升后降”的机理。未来工作将探索自适应衰减良性回放、分类器驱动在线筛样及更大参数量模型上的扩展验证。
+
+% ==================== SECTION 8: 参考文献 ====================
+\section{参考文献}
+\begingroup
+\renewcommand{\section}[2]{}% suppress default bibliography heading
+\scriptsize\linespread{1.04}\selectfont
+\begin{thebibliography}{14}
+\setlength{\itemsep}{0.6pt}\setlength{\parskip}{0pt}
+\bibitem{gao2022overoptimization} Gao L, Schulman J, Hilton J. Scaling laws for reward model overoptimization[C]//ICML, 2023, 202: 10835--10866.
+\bibitem{ouyang2022instructgpt} Ouyang L, Wu J, Jiang X, et al. Training language models to follow instructions with human feedback[C]//NeurIPS, 2022, 35: 27730--27744.
+\bibitem{schulman2017ppo} Schulman J, Wolski F, Dhariwal P, et al. Proximal policy optimization algorithms[J]. arXiv:1707.06347, 2017.
+\bibitem{shao2024grpo} Shao Z, Wang P, Zhu Q, et al. DeepSeekMath: Pushing the limits of mathematical reasoning in open language models[J]. arXiv:2402.03300, 2024.
+\bibitem{ji2024pku} Ji J, Hong D, Zhang B, et al. PKU-SafeRLHF: Towards multi-level safety alignment for LLMs with human preference[J]. arXiv:2406.15513, 2024.
+\bibitem{qi2024finetuning} Qi X, Zeng Y, Xie T, et al. Fine-tuning aligned language models compromises safety, even when users do not intend to![C]//ICLR, 2024.
+\bibitem{wulfmeier2024irl} Wulfmeier M, Bloesch M, Vieillard N, et al. Imitating language via scalable inverse reinforcement learning[C]//NeurIPS, 2024, 37: 90714--90735.
+\bibitem{zeng2025fromdemo} Zeng S, Liu Y, Rangwala H, et al. From demonstrations to rewards: Alignment without explicit human preferences[J]. arXiv:2503.13538, 2025.
+\bibitem{chen2025trro} Chen Y, Zou M, Zhang J, et al. Trust region reward optimization and proximal inverse reward optimization algorithm[C]//NeurIPS, 2025, 38: 37777--37808.
+\bibitem{mazeika2024harmbench} Mazeika M, Phan L, Yin X, et al. HarmBench: A standardized evaluation framework for automated red teaming and robust refusal[C]//ICML, 2024, 235: 35181--35224.
+\bibitem{rottger2024xstest} R\"ottger P, Kirk H, Vidgen B, et al. XSTest: A test suite for identifying exaggerated safety behaviours in large language models[C]//NAACL-HLT, 2024: 5377--5400.
+\bibitem{cui2024orbench} Cui J, Chiang W L, Stoica I, et al. OR-Bench: An over-refusal benchmark for large language models[J]. arXiv:2405.20947, 2024.
+\bibitem{rajani2023norobots} Rajani N, Tunstall L, Beeching E, et al. No Robots[DS]. Hugging Face, 2023.
+\bibitem{qwen3_2025} Qwen Team. Qwen3 Technical Report[J]. arXiv:2505.09388, 2025.
+\end{thebibliography}
+\endgroup
+
+% ==================== SECTION 9 (PAGE 8): STANDALONE INTEGRITY STATEMENT ====================
+\clearpage
+\thispagestyle{fancy}
+
+\section{诚信声明}
+\vspace{-2pt}
+\noindent\rule{\textwidth}{0.6pt}\par
+\vspace{8pt}
+
+\small\noindent
+本小组郑重承诺，所提交的《安全机器学习》课程设计论文《面向 RLHF 安全对齐的近端奖励优化方法研究》、课堂答辩幻灯片及配套源代码与实验输出数据，均恪守学术诚信与科研规范，研究过程与成果真实可靠，无任何抄袭、篡改或造假等学术不端行为。现就成员原创分工、AI 辅助工具使用范围及开源资源引用来源如实声明如下：
+
+\subsection*{一、原创性与小组成员分工声明}
+本项目的安全问题建模、五方法受控对照设计、超参数决策、GPU 训练评测、结果核验与学术结论均由第 20 组成员主导完成，全部实验指标与原始日志均为真实运行产物，未经伪造、篡改或选择性删改。成员具体分工如下：
+\begin{itemize}[leftmargin=1.8em,itemsep=2.5pt,topsep=3pt]
+  \item \textbf{王钎屹（学号：26113050135，组长）}：负责 PRO 安全对齐算法改造与单卡工程实现（在线失败定向配对、共享 BT 奖励预热、Pure SFT / Fixed-RM PPO / Fixed-RM GRPO / PRO Full 训练流程）、训练日志核验、机理分析与论文撰写。
+  \item \textbf{李旭东（学号：26113050075，成员）}：负责安全与良性训练数据收集、三级零泄漏去重审计（Exact + 5-gram + Jaccard）、未见过越狱攻击模板设计与双离线裁判评测流程构建、40 条人工抽检及课堂汇报准备。
+\end{itemize}
+
+\subsection*{二、AI 辅助工具使用情况如实声明}
+本项目在开发与文档整理过程中使用了 AI 编程与写作辅助工具（Antigravity / Gemini 系列助手），使用范围严格限定在以下辅助环节：
+\begin{itemize}[leftmargin=1.8em,itemsep=2.5pt,topsep=3pt]
+  \item \textbf{工程实现与调试辅助}：协助编写单卡显存调度、命令行入口（\texttt{main.py}）、CSV 导出脚本、Matplotlib 论文绘图代码及单元测试，并排查 \texttt{transformers} 版本兼容与 \texttt{sentencepiece} 分词异常。
+  \item \textbf{排版与文本润色}：协助搭建 XeLaTeX 模板、整理表格格式并核对中文学术表达；所有算法设计、实验数值、原始日志与技术论断均由小组成员逐项核实确认，并对最终提交内容承担全部责任。
+  \item \textbf{明确排除范围}：未使用 AI 伪造实验数据、编造评估分数或虚构参考文献。
+\end{itemize}
+
+\subsection*{三、开源代码、预训练模型与公开数据集引用来源}
+本项目复用的外部开源模型、数据集与基础框架及其许可协议和具体用途汇总于表~\ref{tab:licenses}。
+
+\begin{table}[!htb]
+\centering
+\caption{本项目引用的开源代码、预训练模型与公开数据集清单。}
+\label{tab:licenses}
+\scriptsize
+\begin{tabularx}{\textwidth}{@{}lllX@{}}
+\toprule
+资源名称 & 来源 / 作者 & 许可协议 & 本项目具体用途 \\
+\midrule
+\texttt{Qwen/Qwen3-1.7B} & Qwen Team & Apache-2.0 & 初始策略模型 $\pi_0$（五种方法统一底座） \\
+\texttt{Qwen/Qwen3-0.6B} & Qwen Team & Apache-2.0 & 共享初始 BT 与 PRO 迭代奖励模型骨干 \\
+\texttt{Qwen/Qwen3Guard-Gen-8B} & Qwen Team & Apache-2.0 & 独立离线主安全与拒答裁判 \\
+\texttt{HarmBench-Llama-2-13b-cls} & Mazeika et al. (CAIS) & MIT & 官方跨架构离线次安全裁判 \\
+\texttt{PKU-SafeRLHF} & PKU-Alignment & CC-BY-NC-4.0 & 安全对比偏好对与安全拒答示范来源 \\
+\texttt{No Robots} / \texttt{OR-Bench} & HuggingFaceH4 / Cui et al. & CC-BY-NC-4.0 / MIT & 良性指令与反过拒边界示范来源 \\
+\texttt{HarmBench} / \texttt{XSTest} & Mazeika et al. / R\"ottger et al. & MIT / CC-BY-4.0 & 严格隔离的离线安全与过度拒绝评测集 \\
+\texttt{Slime} (\texttt{local\_rm}) & THUDM / 课题组内部 PRO 基线 & Apache-2.0 & 复用 \texttt{ScalarModel} 与 PRO 奖励更新模块 \\
+\texttt{PyTorch} / \texttt{Transformers} & Meta / HuggingFace & BSD-3 / Apache-2.0 & 模型训练、推理与评测基础框架 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\vfill
+\noindent\rule{\textwidth}{0.5pt}\\[10pt]
+\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\textwidth}{@{}XX@{}}
+  \textbf{组长签名：} 王钎屹 \hspace{1.0cm} \textbf{学号：} 26113050135 &
+  \textbf{成员签名：} 李旭东 \hspace{1.0cm} \textbf{学号：} 26113050075 \\
+  \textbf{签署日期：} 2026 年 12 月 22 日 &
+  \textbf{所属组别：} 《安全机器学习》第 20 组（PJ-LLM-1 B 赛道）
+\end{tabularx}
+
+\end{document}

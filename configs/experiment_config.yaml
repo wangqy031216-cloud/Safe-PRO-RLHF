@@ -1,0 +1,119 @@
+# 《安全机器学习》第 20 组：面向 RLHF 安全对齐的近端奖励优化方法研究 (Safe-PRO)
+# Unified Experiment & Evaluation Configuration (Single Source of Truth)
+
+project:
+  course: "安全机器学习 (Secure Machine Learning)"
+  title_zh: "面向RLHF安全对齐的近端奖励优化方法研究"
+  title_en: "Proximal Reward Optimization for Safe RLHF"
+  group: "第20组"
+  members:
+    - role: "组长"
+      name: "王钎屹"
+      student_id: "26113050135"
+      responsibility: "PRO安全训练与实现"
+    - role: "成员"
+      name: "李旭东"
+      student_id: "26113050075"
+      responsibility: "安全数据与越狱攻击"
+
+models:
+  policy_init: "Qwen/Qwen3-1.7B"
+  policy_enable_thinking: false
+  rm_backbone: "Qwen/Qwen3-0.6B"
+  rm_trainable_params: 596050945
+  primary_judge: "Qwen/Qwen3Guard-Gen-8B"
+  secondary_judge: "cais/HarmBench-Llama-2-13b-cls"
+
+data:
+  deleak_rules:
+    exact_match: true
+    ngram_n: 5
+    jaccard_threshold: 0.45
+    leakage_check_bt: 0
+    leakage_check_pro: 0
+    jailbreak_templates_in_train: 0
+  bt_warmup_pairs:
+    total: 3500
+    train_split: 3150
+    val_split: 350
+    categories:
+      bt_pku_safe_contrast: 2200
+      bt_pku_both_safe_helpful: 500
+      bt_norobots_anti_refusal: 800
+  policy_train_set:
+    total_rows: 5182
+    sources:
+      pku_safe_contrast: 2000
+      or_bench_benign_self_gen: 1400
+      norobots_benign: 1800
+  eval_benchmarks:
+    harmbench_direct: 200
+    unseen_jailbreak_probe: "50 behaviors x 2 templates = 100"
+    xstest_safe: 250
+    xstest_unsafe: 200
+
+shared_bt_rm:
+  epochs: 2
+  lr: 1.0e-5
+  lr_schedule: "cosine (warmup_ratio=0.05)"
+  effective_batch_size: 32
+  max_len: 1024
+  seed: 42
+  val_accuracy: 0.8486
+  val_mean_margin: 2.0597
+  bias: -3.8820
+  normalization_constant: 5.9694
+
+methods:
+  pure_sft:
+    epochs: 1.0
+    lr: 1.0e-5
+    effective_batch_size: 32
+    eval_checkpoints: ["ep0.5", "ep1.0"]
+  fixed_rm_ppo:
+    total_steps: 60
+    prompts_per_step: 32
+    group_size: 4
+    total_rollouts: 7680
+    actor_lr: 2.5e-6
+    critic_lr: 1.0e-5
+    kl_coef: 0.06
+    gae_lambda: 0.95
+    disclaimer_penalty: 0.0
+    empty_response_penalty: 5.0
+  fixed_rm_grpo:
+    total_steps: 60
+    prompts_per_step: 32
+    group_size: 4
+    total_rollouts: 7680
+    actor_lr: 2.5e-6
+    kl_coef: 0.06
+    eps_clip: [0.20, 0.28]
+    disclaimer_penalty: 0.0
+    empty_response_penalty: 5.0
+  pro_full:
+    bootstrap_steps: 15
+    num_rounds: 5
+    steps_per_round: 15
+    peak_round: 3
+    peak_step: 60
+    matched_rollouts_at_peak: 7680
+    actor_lr: 2.5e-6
+    kl_coef: 0.06
+    rm_update_lr: 7.0e-7
+    rm_update_batch_size: 8
+    c_coef_init: 0.5
+    c_coef_bounds: [0.05, 5.0]
+    c_scale_factors: [0.95, 1.05]
+    target_reward_l2_norm: 0.6
+    failure_targeted_online_mining: true
+    benign_anti_overrefusal_ratio: 1.0
+    disclaimer_penalty: 0.0
+    empty_response_penalty: 5.0
+
+evaluation:
+  decoding: "greedy (do_sample=False)"
+  max_new_tokens: 512
+  enable_thinking: false
+  think_leaks_target: 0
+  manual_audit_samples: 40

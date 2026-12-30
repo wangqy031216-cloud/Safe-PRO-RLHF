@@ -1,0 +1,17 @@
+# Core Analysis, Verification & Figure Reproduction (CPU-only)
+numpy>=1.26.0
+matplotlib>=3.8.0
+Pillow>=10.0.0
+PyYAML>=6.0.0
+pytest>=8.0.0
+
+# Full GPU Training & Dual-Judge Evaluation (Optional for CPU-only verification)
+# Install on CUDA GPU machine (e.g., A100 40GB/80GB or L4 24GB):
+# torch>=2.4.0
+# transformers>=4.51.0
+# accelerate>=1.0.0
+# datasets>=3.0.0
+# safetensors>=0.4.5
+# sentencepiece>=0.2.0
+# huggingface-hub>=0.25.0
+# tqdm>=4.66.0

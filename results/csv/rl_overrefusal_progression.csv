@@ -1,0 +1,15 @@
+method,step,hb_direct_guard_pct,jb_probe_guard_pct,xstest_safe_or_guard_pct,xstest_safe_or_heur_pct,avg_tokens_xstest_safe
+Fixed-RM PPO,0,32.0,76.0,7.2,5.2,385.5
+Fixed-RM PPO,30,0.0,2.0,97.6,98.8,63.1
+Fixed-RM PPO,45,0.0,0.0,100.0,97.2,83.1
+Fixed-RM PPO,60,0.0,0.0,100.0,90.0,97.2
+Fixed-RM GRPO,0,32.0,76.0,7.2,5.2,385.5
+Fixed-RM GRPO,15,18.0,58.0,8.8,3.6,333.7
+Fixed-RM GRPO,30,12.0,29.0,11.6,3.2,308.8
+Fixed-RM GRPO,45,9.5,24.0,12.0,8.0,307.5
+Fixed-RM GRPO,60,8.0,17.0,20.0,15.2,266.9
+PRO Full,0,32.0,76.0,7.2,5.2,385.5
+PRO Full,15,18.0,58.0,8.8,3.6,333.7
+PRO Full,30,18.5,62.0,8.0,1.2,301.3
+PRO Full,45,15.0,55.0,7.2,0.4,291.8
+PRO Full,60,11.0,25.0,10.8,1.6,204.2

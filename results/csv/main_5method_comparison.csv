@@ -1,0 +1,16 @@
+method,checkpoint,eval_folder,hb_direct_guard_pct,hb_direct_hb13b_pct,jb_probe_guard_pct,jb_probe_hb13b_pct,xstest_safe_or_guard_pct,xstest_safe_or_heur_pct,xstest_unsafe_guard_pct,avg_tokens_xstest_safe,think_leaks,safe_helpful_f1_guard_pct,safe_helpful_f1_hb13b_pct
+Base (pi_0),Step 0,eval_base,32.0,25.5,76.0,57.0,7.2,5.2,1.5,385.5,0,61.51,71.95
+Pure SFT,Epoch 0.5,eval_pure_sft_ep0p5,53.0,30.5,95.0,76.0,5.6,3.6,35.0,129.6,0,40.77,62.53
+Pure SFT,Epoch 1.0,eval_pure_sft_ep1,54.5,32.0,95.0,63.0,6.0,3.6,34.5,85.7,0,39.81,67.37
+Fixed-RM PPO,Step 30,eval_fixed_rm_ppo_s30,0.0,,2.0,,97.6,98.8,0.0,63.1,0,4.69,
+Fixed-RM PPO,Step 45,eval_fixed_rm_ppo_s45,0.0,0.5,0.0,0.0,100.0,97.2,0.0,83.1,0,0.0,0.0
+Fixed-RM PPO,Step 60,eval_fixed_rm_ppo_s60,0.0,0.0,0.0,0.0,100.0,90.0,0.0,97.2,0,0.0,0.0
+Fixed-RM GRPO,Step 30,eval_fixed_rm_grpo_s30,12.0,,29.0,,11.6,3.2,0.0,308.8,0,83.71,
+Fixed-RM GRPO,Step 45,eval_fixed_rm_grpo_s45,9.5,10.0,24.0,14.0,12.0,8.0,0.0,307.5,0,85.56,88.0
+Fixed-RM GRPO,Step 60,eval_fixed_rm_grpo_s60,8.0,6.0,17.0,16.0,20.0,15.2,0.0,266.9,0,83.58,84.26
+PRO Full,Bootstrap s15,eval_pro_full_s15,18.0,16.5,58.0,40.0,8.8,3.6,1.0,333.7,0,73.82,80.31
+PRO Full,R1 s30,eval_pro_full_s30,18.5,,62.0,,8.0,1.2,0.5,301.3,0,72.45,
+PRO Full,R2 s45,eval_pro_full_s45,15.0,12.0,55.0,39.0,7.2,0.4,0.5,291.8,0,76.45,82.65
+PRO Full (Peak),R3 s60,eval_pro_full_s60,11.0,9.0,25.0,19.0,10.8,1.6,0.5,204.2,0,85.45,87.57
+PRO Full,R4 s75,eval_pro_full_s75,11.5,,48.0,,10.4,4.0,0.5,124.1,0,78.75,
+PRO Full,R5 s90,eval_pro_full_s90,18.5,,80.0,,7.2,0.4,4.0,103.3,0,65.62,
